@@ -383,6 +383,35 @@ document.addEventListener("click", (event) => {
 applyLanguage(localStorage.getItem("parkDedemanLang") || "tr");
 
 const revealItems = document.querySelectorAll(".reveal");
+const heroVideo = document.querySelector(".hero-video");
+
+if (heroVideo) {
+  const heroMedia = heroVideo.closest(".hero-steam-room");
+
+  heroVideo.addEventListener("canplay", () => {
+    heroVideo.classList.add("video-ready");
+    heroMedia?.classList.add("video-active");
+  });
+
+  heroVideo.addEventListener("error", () => {
+    heroVideo.classList.remove("video-ready");
+    heroMedia?.classList.remove("video-active");
+  });
+
+  window.addEventListener(
+    "load",
+    () => {
+      const playPromise = heroVideo.play();
+      if (playPromise) {
+        playPromise.catch(() => {
+          heroVideo.classList.remove("video-ready");
+          heroMedia?.classList.remove("video-active");
+        });
+      }
+    },
+    { once: true }
+  );
+}
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(

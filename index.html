@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -49,6 +49,14 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-steam-room" aria-hidden="true">
+          <video class="hero-video" autoplay muted loop playsinline preload="none" poster="assets/sauna-hero.png">
+            <source src="assets/dedeman-spa.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-cinema-reel">
+            <span class="reel-shot shot-sauna"></span>
+            <span class="reel-shot shot-water"></span>
+            <span class="reel-shot shot-oil"></span>
+          </div>
           <img
             class="steam-room-photo"
             src="assets/sauna-hero.png"
@@ -61,6 +69,8 @@
           <div class="steam-mist mist-one"></div>
           <div class="steam-mist mist-two"></div>
           <div class="steam-mist mist-three"></div>
+          <div class="water-droplets"></div>
+          <div class="oil-highlight"></div>
           <div class="steam-veil"></div>
         </div>
         <div class="hero-overlay"></div>

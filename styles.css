@@ -22,7 +22,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: Inter, Arial, sans-serif;
+  font-family: Montserrat, Arial, sans-serif;
 }
 
 img {
@@ -139,12 +139,96 @@ a {
 }
 
 .hero-steam-room {
+  z-index: 0;
   overflow: hidden;
   background: #3c2c1d;
 }
 
+.hero-video,
+.hero-cinema-reel,
+.reel-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-video {
+  z-index: 2;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-video.video-ready {
+  opacity: 1;
+}
+
+.hero-steam-room.video-active .hero-cinema-reel,
+.hero-steam-room.video-active .steam-room-photo {
+  opacity: 0;
+}
+
+.hero-steam-room.video-active .reel-shot,
+.hero-steam-room.video-active .steam-mist,
+.hero-steam-room.video-active .steam-glow,
+.hero-steam-room.video-active .water-droplets,
+.hero-steam-room.video-active .oil-highlight,
+.hero-steam-room.video-active .steam-veil {
+  animation: none;
+}
+
+.hero-steam-room.video-active .steam-mist,
+.hero-steam-room.video-active .steam-glow,
+.hero-steam-room.video-active .oil-highlight {
+  opacity: 0.12;
+  filter: blur(8px);
+}
+
+.hero-steam-room.video-active .water-droplets,
+.hero-steam-room.video-active .steam-veil {
+  opacity: 0.16;
+}
+
+.hero-cinema-reel {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.reel-shot {
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  animation: cinematicShot 18s ease-in-out infinite;
+}
+
+.shot-sauna {
+  background-image:
+    linear-gradient(90deg, rgba(20, 15, 10, 0.2), rgba(20, 15, 10, 0.02)),
+    url("assets/sauna-hero.png");
+}
+
+.shot-water {
+  background-image:
+    radial-gradient(circle at 35% 36%, rgba(255, 253, 248, 0.28), transparent 16%),
+    linear-gradient(120deg, rgba(255, 253, 248, 0.16), rgba(38, 39, 19, 0.3)),
+    url("assets/steam-room-blue.png");
+  animation-delay: 6s;
+}
+
+.shot-oil {
+  background-image:
+    radial-gradient(circle at 58% 58%, rgba(220, 197, 141, 0.34), transparent 18%),
+    linear-gradient(120deg, rgba(34, 28, 17, 0.08), rgba(34, 28, 17, 0.34)),
+    url("assets/hammam-marble.png");
+  animation-delay: 12s;
+}
+
 .steam-room-photo {
   position: absolute;
+  z-index: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -156,6 +240,7 @@ a {
 
 .steam-glow {
   position: absolute;
+  z-index: 3;
   width: 280px;
   height: 280px;
   border-radius: 50%;
@@ -178,6 +263,7 @@ a {
 
 .steam-mist {
   position: absolute;
+  z-index: 3;
   inset: auto auto 0 0;
   width: 46vw;
   height: 58vh;
@@ -214,6 +300,7 @@ a {
 
 .steam-veil {
   position: absolute;
+  z-index: 4;
   inset: 0;
   background:
     linear-gradient(180deg, rgba(255, 253, 248, 0.36), rgba(255, 253, 248, 0.06) 28%, transparent 58%),
@@ -222,7 +309,40 @@ a {
   animation: veilDrift 16s ease-in-out infinite alternate;
 }
 
+.water-droplets {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 253, 248, 0.42) 0 1px, transparent 3px),
+    radial-gradient(circle at 82% 30%, rgba(255, 253, 248, 0.28) 0 1px, transparent 4px),
+    radial-gradient(circle at 68% 72%, rgba(255, 253, 248, 0.24) 0 1px, transparent 4px),
+    radial-gradient(circle at 42% 62%, rgba(255, 253, 248, 0.3) 0 1px, transparent 3px);
+  opacity: 0.26;
+  animation: dropletDrift 14s ease-in-out infinite alternate;
+}
+
+.oil-highlight {
+  position: absolute;
+  right: 8%;
+  bottom: 14%;
+  z-index: 4;
+  width: 34vw;
+  height: 22vw;
+  max-width: 540px;
+  max-height: 320px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 46% 46%, rgba(255, 226, 164, 0.32), transparent 28%),
+    radial-gradient(circle at 58% 54%, rgba(255, 253, 248, 0.18), transparent 19%);
+  filter: blur(18px);
+  opacity: 0.52;
+  animation: oilGlide 11s ease-in-out infinite alternate;
+}
+
 .hero-overlay {
+  z-index: 5;
   background:
     linear-gradient(90deg, rgba(18, 18, 13, 0.9), rgba(18, 18, 13, 0.52) 48%, rgba(18, 18, 13, 0.24)),
     linear-gradient(0deg, rgba(18, 18, 13, 0.8), rgba(18, 18, 13, 0.1) 54%);
@@ -230,7 +350,7 @@ a {
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 6;
   width: min(820px, calc(100% - 36px));
   margin: 0 auto;
   padding: 170px 0 72px;
@@ -281,7 +401,8 @@ h3 {
 .hero-copy {
   max-width: 620px;
   color: rgba(255, 253, 248, 0.78);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 500;
   line-height: 1.72;
 }
 
@@ -366,7 +487,8 @@ h3 {
 .section-heading p,
 .contact p {
   color: var(--muted);
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.8;
 }
 
@@ -413,6 +535,8 @@ h3 {
 .service-grid p,
 .review-grid p {
   color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.72;
 }
 
@@ -852,6 +976,48 @@ footer p {
   to {
     transform: translate3d(1.5%, -1%, 0);
     opacity: 0.62;
+  }
+}
+
+@keyframes cinematicShot {
+  0% {
+    opacity: 0;
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+
+  7%,
+  31% {
+    opacity: 1;
+  }
+
+  39%,
+  100% {
+    opacity: 0;
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes dropletDrift {
+  from {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0.18;
+  }
+
+  to {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0.34;
+  }
+}
+
+@keyframes oilGlide {
+  from {
+    transform: translate3d(-4%, 2%, 0) scale(0.92);
+    opacity: 0.32;
+  }
+
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+    opacity: 0.56;
   }
 }
 
@@ -1419,6 +1585,10 @@ body {
     min-height: 100svh;
   }
 
+  .hero-video {
+    object-position: center;
+  }
+
   .hero-content {
     padding-top: 118px;
     padding-bottom: 104px;
@@ -1539,6 +1709,20 @@ body {
     left: 10px;
     right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .hero-cinema-reel,
+  .water-droplets,
+  .oil-highlight {
+    display: none;
+  }
+
+  .hero-steam-room.video-active .steam-mist,
+  .hero-steam-room.video-active .steam-glow,
+  .hero-steam-room.video-active .steam-veil {
+    display: none;
   }
 }
 
