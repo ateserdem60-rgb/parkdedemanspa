@@ -400,19 +400,25 @@ const heroVideo = document.querySelector(".hero-video");
 if (heroVideo) {
   const heroMedia = heroVideo.closest(".hero-steam-room");
 
-  heroVideo.addEventListener("canplay", () => {
+  const activateHeroVideo = () => {
     heroVideo.classList.add("video-ready");
     heroMedia?.classList.add("video-active");
-  });
+  };
+
+  heroVideo.addEventListener("loadeddata", activateHeroVideo);
+  heroVideo.addEventListener("canplay", activateHeroVideo);
 
   heroVideo.addEventListener("error", () => {
     heroVideo.classList.remove("video-ready");
     heroMedia?.classList.remove("video-active");
   });
 
-  window.addEventListener(
-    "load",
+  document.addEventListener(
+    "DOMContentLoaded",
     () => {
+      heroVideo.muted = true;
+      heroVideo.playsInline = true;
+      heroVideo.load();
       const playPromise = heroVideo.play();
       if (playPromise) {
         playPromise.catch(() => {
