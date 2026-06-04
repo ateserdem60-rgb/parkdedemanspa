@@ -1,6 +1,7 @@
 const translations = {
   tr: {
     navServices: "Hizmetler",
+    navStaff: "Personeller",
     navGallery: "Galeri",
     navBooking: "Randevu",
     navReviews: "Yorumlar",
@@ -30,6 +31,12 @@ const translations = {
     serviceCtaKicker: "Premium spa deneyimi",
     serviceCtaTitle: "Size uygun hizmet ve saat icin randevunuzu planlayin.",
     serviceCta: "Randevu Planla",
+    staffKicker: "Personeller",
+    staffTitle: "Deneyimli ve güler yüzlü spa ekibi",
+    staffText:
+      "Profesyonel terapistlerimiz, her misafire sakin, özenli ve konforlu bir spa deneyimi sunar.",
+    staffRoleOne: "Masaj Terapisti",
+    staffRoleTeam: "Spa Ekibi",
     galleryKicker: "Galeri",
     galleryTitle: "Mekan atmosferi",
     bookingKicker: "Randevu",
@@ -85,6 +92,7 @@ const translations = {
   },
   en: {
     navServices: "Services",
+    navStaff: "Staff",
     navGallery: "Gallery",
     navBooking: "Booking",
     navReviews: "Reviews",
@@ -114,6 +122,12 @@ const translations = {
     serviceCtaKicker: "Premium spa experience",
     serviceCtaTitle: "Plan your appointment for the service and time that suits you.",
     serviceCta: "Plan Appointment",
+    staffKicker: "Staff",
+    staffTitle: "Experienced and welcoming spa team",
+    staffText:
+      "Our professional therapists provide every guest with a calm, attentive and comfortable spa experience.",
+    staffRoleOne: "Massage Therapist",
+    staffRoleTeam: "Spa Team",
     galleryKicker: "Gallery",
     galleryTitle: "The atmosphere",
     bookingKicker: "Booking",
@@ -169,6 +183,7 @@ const translations = {
   },
   de: {
     navServices: "Leistungen",
+    navStaff: "Team",
     navGallery: "Galerie",
     navBooking: "Termin",
     navReviews: "Bewertungen",
@@ -198,6 +213,12 @@ const translations = {
     serviceCtaKicker: "Premium-Spa-Erlebnis",
     serviceCtaTitle: "Planen Sie Ihren Termin fuer die passende Leistung und Uhrzeit.",
     serviceCta: "Termin Planen",
+    staffKicker: "Team",
+    staffTitle: "Erfahrenes und freundliches Spa-Team",
+    staffText:
+      "Unsere professionellen Therapeuten bieten jedem Gast ein ruhiges, aufmerksames und komfortables Spa-Erlebnis.",
+    staffRoleOne: "Massagetherapeutin",
+    staffRoleTeam: "Spa-Team",
     galleryKicker: "Galerie",
     galleryTitle: "Atmosphaere des Hauses",
     bookingKicker: "Termin",
@@ -253,6 +274,7 @@ const translations = {
   },
   ar: {
     navServices: "الخدمات",
+    navStaff: "الفريق",
     navGallery: "المعرض",
     navBooking: "الحجز",
     navReviews: "التقييمات",
@@ -282,6 +304,12 @@ const translations = {
     serviceCtaKicker: "تجربة سبا فاخرة",
     serviceCtaTitle: "خطط موعدك حسب الخدمة والوقت المناسبين لك.",
     serviceCta: "احجز موعدا",
+    staffKicker: "الفريق",
+    staffTitle: "فريق سبا محترف وودود",
+    staffText:
+      "يقدم المعالجون المحترفون لدينا لكل ضيف تجربة سبا هادئة ومريحة وبعناية خاصة.",
+    staffRoleOne: "معالجة مساج",
+    staffRoleTeam: "فريق السبا",
     galleryKicker: "المعرض",
     galleryTitle: "اجواء المكان",
     bookingKicker: "الحجز",
@@ -405,12 +433,15 @@ if (heroVideo) {
     heroMedia?.classList.add("video-active");
   };
 
-  heroVideo.addEventListener("loadeddata", activateHeroVideo);
-  heroVideo.addEventListener("canplay", activateHeroVideo);
-
-  heroVideo.addEventListener("error", () => {
+  const deactivateHeroVideo = () => {
     heroVideo.classList.remove("video-ready");
     heroMedia?.classList.remove("video-active");
+  };
+
+  heroVideo.addEventListener("playing", activateHeroVideo);
+
+  heroVideo.addEventListener("error", () => {
+    deactivateHeroVideo();
   });
 
   document.addEventListener(
@@ -421,13 +452,19 @@ if (heroVideo) {
       heroVideo.load();
       const playPromise = heroVideo.play();
       if (playPromise) {
-        playPromise.catch(() => {
-          heroVideo.classList.remove("video-ready");
-          heroMedia?.classList.remove("video-active");
-        });
+        playPromise.then(activateHeroVideo).catch(deactivateHeroVideo);
       }
     },
     { once: true }
+  );
+
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (!document.hidden) {
+        heroVideo.play()?.then(activateHeroVideo).catch(deactivateHeroVideo);
+      }
+    }
   );
 }
 

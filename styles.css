@@ -162,11 +162,14 @@ a {
   object-fit: cover;
   object-position: center center;
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transition: opacity 0.8s ease;
 }
 
 .hero-video.video-ready {
   opacity: 1;
+  visibility: visible;
 }
 
 .hero-steam-room.video-active .hero-cinema-reel,
@@ -702,6 +705,120 @@ h3 {
   gap: 14px;
   max-width: 1180px;
   margin: 0 auto;
+}
+
+.staff {
+  background:
+    radial-gradient(circle at 18% 4%, rgba(220, 197, 141, 0.18), transparent 32%),
+    linear-gradient(180deg, #fffdf8, #f2eadf);
+}
+
+.staff-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(270px, 340px);
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(182, 154, 99, 0.55) rgba(31, 33, 28, 0.08);
+}
+
+.staff-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.staff-carousel::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(31, 33, 28, 0.08);
+}
+
+.staff-carousel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(182, 154, 99, 0.72), rgba(220, 197, 141, 0.9));
+}
+
+.staff-card {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 154, 99, 0.24);
+  border-radius: 18px;
+  background: #efe4d5;
+  box-shadow: var(--shadow-soft);
+  scroll-snap-align: start;
+  transition: transform 0.38s ease, box-shadow 0.38s ease;
+}
+
+.staff-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 75px rgba(31, 33, 28, 0.18);
+}
+
+.staff-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(1.02) contrast(1.02);
+  transition: transform 0.7s ease;
+}
+
+.staff-card:hover img {
+  transform: scale(1.04);
+}
+
+.staff-card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.02) 42%, rgba(31, 33, 28, 0.74)),
+    radial-gradient(circle at 50% 0%, rgba(255, 253, 248, 0.18), transparent 26%);
+  pointer-events: none;
+}
+
+.staff-card div {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 16px;
+  border: 1px solid rgba(255, 253, 248, 0.18);
+  border-radius: 14px;
+  color: var(--white);
+  background: rgba(31, 33, 28, 0.42);
+  backdrop-filter: blur(16px);
+}
+
+.staff-card strong,
+.staff-card span {
+  display: block;
+}
+
+.staff-card strong {
+  margin-bottom: 5px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.staff-card span {
+  color: rgba(255, 253, 248, 0.74);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.staff-card-team {
+  grid-column: span 1;
 }
 
 .gallery-grid figure {
@@ -1913,6 +2030,32 @@ body {
   .gallery-grid {
     grid-auto-rows: minmax(260px, 72vw);
     gap: 12px;
+  }
+
+  .staff-carousel {
+    grid-auto-columns: minmax(250px, 82vw);
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  .staff-card {
+    min-height: 440px;
+    border-radius: 16px;
+  }
+
+  .staff-card img {
+    min-height: 440px;
+  }
+
+  .staff-card div {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    padding: 14px;
+  }
+
+  .staff-card strong {
+    font-size: 27px;
   }
 
   .booking-panel,
